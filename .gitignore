@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Testing and quality
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment
+.env
+
+# Data (DVC-tracked)
+data/raw/
+data/interim/
+data/processed/
+data/artifacts/
+!/data/**/.gitkeep
+
+# Models
+models/
+
+# Notebooks outputs
+notebooks/*.nbconvert.*
+
+# OS
+.DS_Store
+Thumbs.db

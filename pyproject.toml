@@ -1,0 +1,109 @@
+[project]
+name = "mzfp"
+version = "0.1.0"
+description = "Multi-zone electricity forecasting platform for PJM load and LMP data."
+readme = "README.md"
+requires-python = "==3.11.*"
+license = { text = "MIT" }
+authors = [
+    { name = "Théophile Jennepin", email = "theophilejennepin@qaventra-data.com" },
+]
+keywords = ["forecasting", "electricity", "pjm", "mlops", "time-series"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering",
+]
+
+[build-system]
+requires = ["poetry-core>=1.9.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+packages = [{ include = "mzfp", from = "src" }]
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.6.0"
+mypy = "^1.11.0"
+pytest = "^8.3.0"
+pytest-cov = "^5.0.0"
+pre-commit = "^3.8.0"
+
+# --- Tool configuration ---
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "N",    # pep8-naming
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "C4",   # flake8-comprehensions
+    "SIM",  # flake8-simplify
+    "TCH",  # flake8-type-checking
+    "PL",   # pylint
+    "RUF",  # ruff-specific rules
+]
+ignore = [
+    "PLR0913",  # too many arguments
+    "PLR2004",  # magic values
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = [
+    "PLR0915",  # too many statements
+    "PLR0913",  # too many arguments
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["mzfp", "dashboard"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+plugins = []
+
+[[tool.mypy.overrides]]
+module = ["lightgbm.*", "evidently.*", "prefect.*", "mlflow.*", "streamlit.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+    "--strict-markers",
+    "--cov=src/mzfp",
+    "--cov-report=term-missing",
+    "--cov-fail-under=70",
+]
+markers = [
+    "integration: marks tests that hit external services",
+]
+
+[tool.coverage.run]
+source = ["src/mzfp"]
+omit = [
+    "src/dashboard/*",
+    "flows/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__",
+    "if TYPE_CHECKING",
+]
